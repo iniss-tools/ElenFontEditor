@@ -333,6 +333,8 @@ public partial class FMain : ExForm
     {
         AppRegistry.RegisterJumpList(GlobalResources.RRecentFiles);
         AppUpdates.CheckOnStartup(this, GlobData.Config);
+        // schema podla rezimu Windows aj po jeho zmene za behu
+        SystemTheme.Follow(GlobData.Session, this, UpdateMainUI);
 
         //cesta k suboru zadana ako argument ma prednost pred poslednym otvorenym suborom
         var path = Utils.GetProjectPathFromArgs();
