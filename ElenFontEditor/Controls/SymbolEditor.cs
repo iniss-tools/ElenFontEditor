@@ -168,9 +168,9 @@ public sealed partial class SymbolEditor : UserControl, IThemeable
     public void ApplyTheme(ExTheme theme)
     {
         ArgumentNullException.ThrowIfNull(theme);
-        HeaderBackColor = theme.UseSystemStyle ? SystemColors.Control : theme.ButtonBackColor;
-        HeaderForeColor = theme.UseSystemStyle ? SystemColors.ControlText : theme.ButtonForeColor;
-        HeaderBorderColor = theme.UseSystemStyle ? SystemColors.ControlDark : theme.BorderColor;
+        HeaderBackColor = theme.Look == ExLook.System ? SystemColors.Control : theme.ButtonBackColor;
+        HeaderForeColor = theme.Look == ExLook.System ? SystemColors.ControlText : theme.ButtonForeColor;
+        HeaderBorderColor = theme.Look == ExLook.System ? SystemColors.ControlDark : theme.BorderColor;
         BackColor = theme.BoxBackColor;
         SelectedColor = theme.HighlightBackColor;
         _selectedForeColor = theme.HighlightForeColor;
