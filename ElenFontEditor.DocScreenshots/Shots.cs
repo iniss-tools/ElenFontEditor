@@ -115,7 +115,9 @@ internal sealed class Shots(Program.Options options, string theme, List<string> 
             {
                 Shot($"nastavenia-programu/{slug}", () =>
                 {
-                    var form = new FAppSettings(GlobData.Config, GlobData.Styles);
+                    // prikazy hlavneho okna - strom skratiek zoskupeny podla ponuky ako v programe
+                    var form = new FAppSettings(GlobData.Config, GlobData.Styles,
+                        Field<IEnumerable<ToolsCore.Commands.AppCommand>>(main, "_commands"));
                     if (panel.Length > 0)
                         form.PreselectMenuItem(panel);
                     return form;
